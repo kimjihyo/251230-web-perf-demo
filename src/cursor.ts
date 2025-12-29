@@ -1,5 +1,9 @@
 export interface Cursor {
   element: HTMLElement;
+  width: number;
+  height: number;
+  x: number;
+  y: number;
   vx: number;
   vy: number;
 }
@@ -21,14 +25,24 @@ export function createCursor(
 
   const vx = (Math.random() - 0.5) * speed;
   const vy = (Math.random() - 0.5) * speed;
+  const x = randomInt(300, containerWidth - 300);
+  const y = randomInt(300, containerHeight - 300);
 
-  cursor.style.left = `${randomInt(300, containerWidth - 300)}px`;
-  cursor.style.top = `${randomInt(300, containerHeight - 300)}px`;
+  cursor.style.left = `${x}px`;
+  cursor.style.top = `${y}px`;
 
   app.appendChild(cursor);
 
+  const rect = cursor.getBoundingClientRect();
+  const width = rect.width;
+  const height = rect.height;
+
   return {
     element: cursor,
+    x,
+    y,
+    width,
+    height,
     vx,
     vy,
   };

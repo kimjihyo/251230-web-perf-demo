@@ -22,11 +22,10 @@ class App {
 
   animate() {
     this.cursors.forEach((cursor) => {
-      const rect = cursor.element.getBoundingClientRect();
-      const currentX = rect.x;
-      const currentY = rect.y;
-      const width = rect.width;
-      const height = rect.height;
+      const currentX = cursor.x;
+      const currentY = cursor.y;
+      const width = cursor.width;
+      const height = cursor.height;
 
       // 경계 체크 및 속도 반전
       if (
@@ -44,6 +43,8 @@ class App {
 
       const newX = currentX + cursor.vx;
       const newY = currentY + cursor.vy;
+      cursor.x = newX;
+      cursor.y = newY;
 
       cursor.element.style.left = `${newX}px`;
       cursor.element.style.top = `${newY}px`;
