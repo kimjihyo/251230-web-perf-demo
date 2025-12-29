@@ -1,7 +1,7 @@
 import { createCursor, type Cursor } from "./cursor";
 
 class App {
-  private cursorCount = 100;
+  private cursorCount = 200;
   private coursorSpeed = 8;
   private rootElement: HTMLElement;
   private cursors: Cursor[];
@@ -46,8 +46,7 @@ class App {
       cursor.x = newX;
       cursor.y = newY;
 
-      cursor.element.style.left = `${newX}px`;
-      cursor.element.style.top = `${newY}px`;
+      cursor.element.style.transform = `translate(${newX}px, ${newY}px)`;
     });
 
     window.requestAnimationFrame(this.animate.bind(this));

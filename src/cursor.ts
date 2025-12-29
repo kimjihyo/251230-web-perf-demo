@@ -28,8 +28,10 @@ export function createCursor(
   const x = randomInt(300, containerWidth - 300);
   const y = randomInt(300, containerHeight - 300);
 
-  cursor.style.left = `${x}px`;
-  cursor.style.top = `${y}px`;
+  cursor.style.left = `0px`;
+  cursor.style.top = `0px`;
+
+  cursor.style.transform = `translate(${x}px, ${y}px)`;
 
   app.appendChild(cursor);
 
