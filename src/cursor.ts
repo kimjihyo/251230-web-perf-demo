@@ -21,9 +21,11 @@ export function createCursor(
 
   const vx = (Math.random() - 0.5) * speed;
   const vy = (Math.random() - 0.5) * speed;
+  const x = randomInt(300, containerWidth - 300);
+  const y = randomInt(300, containerHeight - 300);
 
-  cursor.style.left = `${randomInt(300, containerWidth - 300)}px`;
-  cursor.style.top = `${randomInt(300, containerHeight - 300)}px`;
+  cursor.style.left = `${x}px`;
+  cursor.style.top = `${y}px`;
 
   app.appendChild(cursor);
 
