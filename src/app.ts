@@ -1,7 +1,7 @@
 import { createCursor, type Cursor } from "./cursor";
 
 class App {
-  private cursorCount = 200;
+  private cursorCount = 100;
   private coursorSpeed = 8;
   private rootElement: HTMLElement;
   private cursors: Cursor[];
