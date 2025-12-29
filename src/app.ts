@@ -1,15 +1,22 @@
 import { createCursor, type Cursor } from "./cursor";
 
 class App {
+  private cursorCount = 100;
+  private coursorSpeed = 8;
   private rootElement: HTMLElement;
   private cursors: Cursor[];
 
   constructor() {
     this.rootElement = document.querySelector("#app")!;
-    this.cursors = Array(100)
+    this.cursors = Array(this.cursorCount)
       .fill(null)
       .map(() =>
-        createCursor(this.rootElement, window.innerWidth, window.innerHeight, 8)
+        createCursor(
+          this.rootElement,
+          window.innerWidth,
+          window.innerHeight,
+          this.coursorSpeed
+        )
       );
   }
 
