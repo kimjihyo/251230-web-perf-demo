@@ -1,0 +1,60 @@
+export interface Cursor {
+  element: HTMLElement;
+  vx: number;
+  vy: number;
+}
+
+export function createCursor(
+  app: HTMLElement,
+  containerWidth: number,
+  containerHeight: number,
+  speed = 4
+): Cursor {
+  const cursor = document.createElement("div");
+  cursor.className = "cursor";
+  cursor.innerHTML = `
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M5.5 3.5L19.5 12L12 14L9 21.5L5.5 3.5Z" fill="#FF6B6B" stroke="white" stroke-width="2" stroke-linejoin="round"/>
+    </svg>
+    <span class="cursor-nickname">${getRandomNickname()}</span>
+  `;
+
+  const vx = (Math.random() - 0.5) * speed;
+  const vy = (Math.random() - 0.5) * speed;
+
+  cursor.style.left = `${randomInt(300, containerWidth - 300)}px`;
+  cursor.style.top = `${randomInt(300, containerHeight - 300)}px`;
+
+  app.appendChild(cursor);
+
+  return {
+    element: cursor,
+    vx,
+    vy,
+  };
+}
+
+function getRandomNickname(): string {
+  const randomNicknames = [
+    "CodingNinja",
+    "PixelWizard",
+    "ByteMaster",
+    "DevGuru",
+    "CodeWarrior",
+    "TechSage",
+    "DataDragon",
+    "AlgoKnight",
+    "BugSlayer",
+    "SyntaxSensei",
+    "CloudCaptain",
+    "LoopLegend",
+    "StackSorcerer",
+    "GitGhost",
+    "MergeMonk",
+  ];
+  return randomNicknames[Math.floor(Math.random() * randomNicknames.length)];
+}
+
+function randomInt(min: number, max: number) {
+  return Math.floor(Math.random() * (max - min + 1)) + min;
+}
